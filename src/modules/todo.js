@@ -9,6 +9,10 @@ class ToDo {
         this.id = crypto.randomUUID();
         this.completed = false;
     }
+
+    toggleComplete () {
+        this.completed = this.completed ? false : true; //if its checked, uncheck it; if its unchecked, check it 
+    }
 }
 
 export default ToDo;
