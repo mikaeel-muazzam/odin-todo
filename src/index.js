@@ -1,17 +1,9 @@
 import "./styles/style.css";
-import ToDo from "./modules/todo.js";
-import Project from "./modules/project.js"
+import App from "./modules/appLogic.js"
 
 console.log("----PROJECT BY MIKAEEL MUAZZAM----");
 
-const project1 = new Project ('one', '');
-const project2 = new Project ('two', '');
+const app = new App ();
 
-const tests = [1, 2, 3, 4]
-tests.forEach(test => {
-    const toDo = new ToDo (`ToDo${test}`, '','','');
-    if (test % 2 === 0) project2.addToDo(toDo);
-    else project1.addToDo(toDo);
-});
-
-console.log(project1, project2)
+app.makeToDo(['First TODO', 'descriptive information', '1999', 1])
+app.makeToDo(['SECOND TODO', 'descriptive information agin', '2222', 2])
