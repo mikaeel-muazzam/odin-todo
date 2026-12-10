@@ -7,3 +7,7 @@
     padding: 0px;
     margin: 0px;
 }
+
+form > ul > li {
+    list-style: none;
+}
