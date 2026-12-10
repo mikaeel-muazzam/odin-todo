@@ -8,16 +8,18 @@ const app = new App ();
 //callback fn for add todo
 function addBtnPressed (ev) {
     ev.preventDefault();
-    console.log("adding stuff")
 
-    const inputElements = document.querySelectorAll(".input");
+    const inputElements = document.querySelectorAll(".input"); //returns a nodelist of the inputs
+
     const toDoInfo = [];
-
     inputElements.forEach(element => {
-        toDoInfo.push(element.value);
+        toDoInfo.push(element.value); //adds the all the input values to the toDoInfo array
     });
 
-    app.makeToDo(toDoInfo);
+    app.makeToDo(toDoInfo); //sends the form data to the app class
+
+    //clear the form data
+    document.querySelector("#addToDo").reset();
 }
 
 // event listeners
