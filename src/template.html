@@ -10,26 +10,26 @@
     <form>
         <ul>
             <li><label for="title">TITLE</label></li>
-            <li><input id="title" name="title" type="text"></li>
+            <li><input id="title" class="input" name="title" type="text"></li>
         </ul>
         <ul>
             <li><label for="desc">DESCRIPTION</label></li>
-            <li><input id="desc" name="desc" type="text"></li>
+            <li><input id="desc" class="input" name="desc" type="text"></li>
         </ul>
         <ul>
             <li><label for="due">DUE DATE</label></li>
-            <li><input id="due" name="due" type="date"></li>
+            <li><input id="due" class="input" name="due" type="date"></li>
         </ul>
         <ul>
             <li><label for="priority">PRIORITY</label></li>
-            <li><input id="priority" name="priority" type="range" min="1" max="3" step="1" list="markers"></li>
+            <li><input id="priority" class="input" name="priority" type="range" min="1" max="3" step="1" list="markers"></li>
         </ul>
         <!-- <ul>
             <li></li>
             <li></li>
         </ul> -->
         <ul>
-            <li><button type="submit">ADD</button></li>
+            <li><button id="addBtn" type="submit">ADD</button></li>
         </ul>
         <datalist id="markers">
                 <option value="1"></option>
