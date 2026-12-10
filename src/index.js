@@ -1,4 +1,4 @@
-import "./styles/style.css"
+import "./styles/style.css";
+import ToDo from "./modules/todo.js";
 
-console.log("----PROJECT BY MIKAEEL MUAZZAM----")
-console.log("Connection established successfully...")
+console.log("----PROJECT BY MIKAEEL MUAZZAM----");
