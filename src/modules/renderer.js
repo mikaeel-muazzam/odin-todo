@@ -27,7 +27,6 @@ class Renderer {
             //assign content
             titleText.textContent = toDo.title;
             dateText.textContent = toDo.dueDate;
-            indicator.textContent = (toDo.completed) ? 'Y' : 'N';
 
             //append to each other
             toDoDiv.append(checkBox, titleText, dateText);
