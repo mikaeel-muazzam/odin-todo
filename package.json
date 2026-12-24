@@ -68,6 +68,7 @@
     "cookie-signature": "^1.2.2",
     "css-select": "^4.3.0",
     "css-what": "^6.2.2",
+    "date-fns": "^4.4.0",
     "debug": "^2.6.9",
     "default-browser": "^5.5.1",
     "default-browser-id": "^5.0.1",

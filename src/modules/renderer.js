@@ -4,26 +4,29 @@ class Renderer {
     }
 
     renderProject (projectArray) {
-        const toDos = projectArray.toDos;
-        const targetDiv = document.querySelector("#toDoContainer");
+        const toDos = projectArray.toDos; // gets the todos in a project 
+        const targetDiv = document.querySelector("#toDoContainer"); 
 
-        //clear the target
-        targetDiv.replaceChildren();
+        targetDiv.replaceChildren(); //clear the target
         
         toDos.forEach(toDo => {
 
             // create the elements
             const toDoDiv = document.createElement('div');
-            const titleText = document.createElement('h3');
+            const checkBox = document.createElement('input');
+            const titleText = document.createElement('span');
+            const dateText = document.createElement('span');
 
-            //assign content
+            //assign meta properties
+            checkBox.setAttribute('type', 'checkbox');
             toDoDiv.className = 'toDoDiv';
-
-            //assign classes
+            
+            //assign content
             titleText.textContent = toDo.title;
+            dateText.textContent = toDo.dueDate;
 
             //append to each other
-            toDoDiv.append(titleText);
+            toDoDiv.append(checkBox, titleText, dateText);
             targetDiv.append(toDoDiv);
         });
     }
