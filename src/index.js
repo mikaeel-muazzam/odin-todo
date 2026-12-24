@@ -7,6 +7,14 @@ console.log("---PROJECT BY MIKAEEL MUAZZAM---");
 const app = new App ();
 const renderer = new Renderer ();
 
+function render () {
+    renderer.renderProject(app.projects[0]);
+
+    // event listener
+    const checks = document.querySelectorAll('.checkToDo');
+    checks.forEach(checkbox => checkbox.addEventListener('change', completeChecked));
+}
+
 //callback fn for add todo
 function addBtnPressed (ev) {
     ev.preventDefault(); // prevent form submission
@@ -22,14 +30,22 @@ function addBtnPressed (ev) {
     if (toDoInfo[0] !== "") {
         app.makeToDo(toDoInfo); //sends the form data to the app class
 
-        // RENDER
         //clear the form data
         document.querySelector("#addToDo").reset();
-        // send to renderer
-        renderer.renderProject(app.projects[0]);
+
+        //RENDER
+        render();
     } else {
         alert("please enter title text for todo")
-    } 
+    }
+}
+
+// callback function to complete todo
+function completeChecked (ev) {
+    ev.preventDefault(); // prevent form submission
+    const id = ev.target.dataset.id;
+    app.toggleToDo(id);
+    render();
 }
 
 // event listeners

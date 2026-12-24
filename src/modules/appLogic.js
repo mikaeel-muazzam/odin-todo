@@ -22,6 +22,12 @@ class App {
     makeProject (projectInfo = ["Project Name", "Project Description"]) {
         this.projects.push(new Project (...projectInfo));
     }
+
+    toggleToDo (id) {
+        const allToDos = [];
+        this.projects.forEach(project => project.toDos.forEach(toDo => allToDos.push(toDo)));
+        allToDos[this.findIndexByID(id, allToDos)].toggleComplete();
+    }
 }
 
 export default App;

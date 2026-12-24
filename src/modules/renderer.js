@@ -19,11 +19,15 @@ class Renderer {
 
             //assign meta properties
             checkBox.setAttribute('type', 'checkbox');
+            (toDo.completed) ? checkBox.toggleAttribute('checked'):'';
+            checkBox.className = 'checkToDo'
+            checkBox.dataset.id = toDo.id;
             toDoDiv.className = 'toDoDiv';
             
             //assign content
             titleText.textContent = toDo.title;
             dateText.textContent = toDo.dueDate;
+            indicator.textContent = (toDo.completed) ? 'Y' : 'N';
 
             //append to each other
             toDoDiv.append(checkBox, titleText, dateText);
