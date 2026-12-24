@@ -1,9 +1,11 @@
 import "./styles/style.css";
 import App from "./modules/appLogic.js"
+import Renderer from "./modules/renderer.js";
 
-console.log("----PROJECT BY MIKAEEL MUAZZAM----");
+console.log("---PROJECT BY MIKAEEL MUAZZAM---");
 
 const app = new App ();
+const renderer = new Renderer ();
 
 //callback fn for add todo
 function addBtnPressed (ev) {
@@ -20,6 +22,9 @@ function addBtnPressed (ev) {
 
     //clear the form data
     document.querySelector("#addToDo").reset();
+
+    // RENDER
+    renderer.renderProject(app.projects[0]);
 }
 
 // event listeners
