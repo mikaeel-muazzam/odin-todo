@@ -8,9 +8,6 @@ class Project {
 
     addToDo (toDo) {
         this.toDos.push(toDo);
-
-        console.log(`added todo with title ${toDo.title} to project ${this.name}`);
-        console.log(this.toDos)
     }
 
     removeToDo (id) {

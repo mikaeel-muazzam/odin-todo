@@ -9,7 +9,7 @@ const renderer = new Renderer ();
 
 //callback fn for add todo
 function addBtnPressed (ev) {
-    ev.preventDefault();
+    ev.preventDefault(); // prevent form submission
 
     const inputElements = document.querySelectorAll(".input"); //returns a nodelist of the inputs
 
@@ -18,13 +18,18 @@ function addBtnPressed (ev) {
         toDoInfo.push(element.value); //adds the all the input values to the toDoInfo array
     });
 
-    app.makeToDo(toDoInfo); //sends the form data to the app class
+    // validation
+    if (toDoInfo[0] !== "") {
+        app.makeToDo(toDoInfo); //sends the form data to the app class
 
-    //clear the form data
-    document.querySelector("#addToDo").reset();
-
-    // RENDER
-    renderer.renderProject(app.projects[0]);
+        // RENDER
+        //clear the form data
+        document.querySelector("#addToDo").reset();
+        // send to renderer
+        renderer.renderProject(app.projects[0]);
+    } else {
+        alert("please enter title text for todo")
+    } 
 }
 
 // event listeners
